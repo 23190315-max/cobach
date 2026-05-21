@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuerdos Cobach · Portada</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #d4e2c3 0%, #c2d6b0 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 2rem;
+        }
+
+        /* Fondo decorativo con hojas muy sutiles */
+        body::before {
+            content: "🌿🍃";
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            font-size: 6rem;
+            opacity: 0.1;
+            pointer-events: none;
+            white-space: pre;
+            transform: rotate(-10deg);
+        }
+
+        body::after {
+            content: "📸✨";
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-size: 5rem;
+            opacity: 0.1;
+            pointer-events: none;
+            transform: rotate(5deg);
+        }
+
+        /* Tarjeta principal de portada */
+        .portada {
+            max-width: 750px;
+            width: 100%;
+            background: rgba(250, 255, 240, 0.85);
+            backdrop-filter: blur(8px);
+            border-radius: 3rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 30px 45px -20px rgba(40, 60, 20, 0.4);
+            border: 1px solid rgba(170, 200, 120, 0.6);
+            transition: transform 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .portada:hover {
+            transform: scale(1.01);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Título principal */
+        h1 {
+            font-size: 4.2rem;
+            font-weight: 800;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(120deg, #2d5a1e, #528a3a, #6fa84b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 4px 4px 12px rgba(70, 100, 30, 0.15);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitulo {
+            font-size: 1.2rem;
+            color: #3f6b2b;
+            background: rgba(230, 245, 210, 0.7);
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            margin-bottom: 1.8rem;
+            font-weight: 500;
+        }
+
+        /* frase evocadora */
+        .frase {
+            font-size: 1.3rem;
+            line-height: 1.5;
+            color: #2c4d1e;
+            margin: 2rem 0;
+            font-style: italic;
+            border-left: 4px solid #8ab86a;
+            border-right: 4px solid #8ab86a;
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            background-color: rgba(255, 250, 225, 0.5);
+            border-radius: 60px;
+        }
+
+        /* Descripción */
+        .descripcion {
+            color: #3d6229;
+            margin: 1.5rem 0 2rem;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        /* Botón para entrar a los semestres */
+        .boton-entrar {
+            display: inline-block;
+            background: #5c8f40;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 600;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 8px 16px -6px rgba(50, 80, 20, 0.3);
+            border: none;
+            cursor: pointer;
+            margin-top: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .boton-entrar:hover {
+            background: #467a2c;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 20px -8px rgba(40, 70, 10, 0.4);
+        }
+
+        .boton-entrar:active {
+            transform: translateY(2px);
+        }
+
+        /* pequeño pie */
+        footer {
+            margin-top: 2.5rem;
+            font-size: 0.75rem;
+            color: #6f8f58;
+            border-top: 1px solid rgba(140, 180, 100, 0.4);
+            padding-top: 1.2rem;
+            display: inline-block;
+            width: 100%;
+        }
+
+        /* Responsivo */
+        @media (max-width: 550px) {
+            .portada {
+                padding: 2rem 1.2rem;
+            }
+            h1 {
+                font-size: 2.8rem;
+            }
+            .frase {
+                font-size: 1rem;
+            }
+            .boton-entrar {
+                font-size: 1.1rem;
+                padding: 0.7rem 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="portada">
+        <h1>Recuerdos Cobach</h1>
+        <div class="subtitulo">〚 angel gonzalez · 625 〛</div>
+        
+        <div class="frase">
+            “Los semestres pasan, los recuerdos se quedan”
+        </div>
+
+        <div class="descripcion">
+            un pequeño recuerdo de cada semestre.<br>
+           fotos con una breve descripcion de recuerdos en el cobach.
+        </div>
+
+        <!-- Botón que lleva a la página de los semestres (asegúrate de que el archivo se llame semestres.html o ajusta el nombre) -->
+        <a href="file:///D:/recuerdos%20cobach/pagina%20cobach.html" class="boton-entrar">🌿 Entrar a mis recuerdos 🌿</a>    </div>
+</body>
+</html>

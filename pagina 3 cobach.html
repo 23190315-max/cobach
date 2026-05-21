@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuerdos Cobach · Lo que aprendí</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Courier New', 'Comic Neue', 'Patrick Hand', cursive, monospace;
+            background: #c8ddb5;  /* verde claro base */
+            padding: 2rem 1.5rem;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* fondo con textura de papel muy sutil */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: repeating-linear-gradient(transparent, transparent 29px, rgba(140, 110, 70, 0.05) 30px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* encabezado tipo cuaderno */
+        .header-cuaderno {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            background: rgba(245, 255, 235, 0.8);
+            padding: 1.5rem 1rem;
+            border-radius: 25px;
+            box-shadow: 0 5px 15px rgba(60, 80, 20, 0.1);
+            backdrop-filter: blur(3px);
+            border: 1px solid #bddb9b;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            font-family: 'Patrick Hand', 'Segoe UI', cursive;
+            color: #2b5a1c;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 0 #e0f0cf;
+        }
+
+        .subtitulo {
+            font-size: 1.6rem;
+            font-family: 'Patrick Hand', cursive;
+            color: #4b7a32;
+            background: #ebf5df;
+            display: inline-block;
+            padding: 0.2rem 1.2rem;
+            border-radius: 40px;
+            margin-top: 0.5rem;
+            border: 1px dashed #8ab86a;
+        }
+
+        /* cuadrícula de semestres estilo cuaderno */
+        .cuaderno-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        /* cada hoja (tarjeta) simulando página de libreta */
+        .hoja {
+            background: #fffff2;
+            border-radius: 12px 12px 12px 12px;
+            box-shadow: 8px 8px 0 rgba(80, 100, 50, 0.15), 0 2px 12px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            overflow: hidden;
+            border: 1px solid #b8cf9a;
+            position: relative;
+        }
+
+        .hoja:hover {
+            transform: translateY(-5px);
+        }
+
+        /* margen rojo estilo cuaderno */
+        .hoja::before {
+            content: "";
+            position: absolute;
+            left: 35px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e0735e;
+            opacity: 0.65;
+            pointer-events: none;
+        }
+
+        /* cabecera del semestre con fondo de cuaderno */
+        .cabecera-semestre {
+            background: #ecf5e3;
+            padding: 0.8rem 1rem 0.5rem 2.8rem;
+            border-bottom: 2px solid #bdda9a;
+            font-family: 'Patrick Hand', cursive;
+        }
+
+        .cabecera-semestre h2 {
+            font-size: 1.7rem;
+            color: #2a5a1a;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        /* área de escritura "lo que aprendí" con líneas */
+        .aprendizaje {
+            padding: 1.2rem 1rem 1.2rem 3rem;
+            min-height: 200px;
+            background: repeating-linear-gradient(transparent, transparent 28px, #b3cf9a 29px);
+            font-family: 'Courier New', 'Patrick Hand', monospace;
+            font-size: 1rem;
+            line-height: 29px;
+            color: #2c4820;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* estilo para texto editable o para escribir */
+        .aprendizaje p {
+            margin: 0;
+            padding: 0;
+        }
+
+        /* el contenido editable (puede ser un textarea o div contenteditable) */
+        .editable-area {
+            width: 100%;
+            min-height: 180px;
+            background: transparent;
+            border: none;
+            font-family: 'Courier New', 'Patrick Hand', monospace;
+            font-size: 1rem;
+            line-height: 29px;
+            color: #2a4a1a;
+            resize: vertical;
+            outline: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .editable-area:focus {
+            background: rgba(230, 245, 200, 0.2);
+        }
+
+        /* pie de página tipo libreta */
+        footer {
+            text-align: center;
+            margin-top: 2.8rem;
+            font-family: 'Patrick Hand', cursive;
+            color: #52863a;
+            background: #eaf3de;
+            padding: 0.5rem;
+            border-radius: 30px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid #b1cf8a;
+        }
+
+        @media (max-width: 680px) {
+            .cabecera-semestre h2 {
+                font-size: 1.3rem;
+            }
+            .hoja::before {
+                left: 20px;
+            }
+            .aprendizaje {
+                padding-left: 1.8rem;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            .subtitulo {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<a href="index.html">
+<div class="container">
+  <div class="header-cuaderno">
+    <h1>📘 Recuerdos Cobach</h1>
+    <div class="subtitulo">✍️ Lo que aprendí ✍️</div>
+    <p style="margin-top: 10px; color:#558a3a;">&nbsp;</p>
+  </div>
+  
+  <div class="cuaderno-grid">
+    <!-- PRIMER SEMESTRE -->
+    <div class="hoja">
+      <div class="cabecera-semestre">
+        <h2>Primer semestre</h2>
+      </div>
+      <div class="aprendizaje">
+        <div class="editable-area" contenteditable="true" data-placeholder="Escribe aquí lo que aprendiste...">
+          estaba en el 107 un semestre entretenido
+        </div>
+      </div>
+    </div>
+    
+    <!-- SEGUNDO SEMESTRE -->
+    <div class="hoja">
+      <div class="cabecera-semestre">
+        <h2>Segundo semestre</h2>
+      </div>
+      <div class="aprendizaje">
+        <div class="editable-area" contenteditable="true">pase al 207 semestre donde ya conocia mas la escuela</div>
+      </div>
+    </div>
+    
+    <!-- TERCER SEMESTRE -->
+    <div class="hoja">
+      <div class="cabecera-semestre">
+        <h2>Tercer semestre</h2>
+      </div>
+      <div class="aprendizaje">
+        <div class="editable-area" contenteditable="true">llegue al 305 capacitacion de tics donde vimos excel,wor,etc</div>
+      </div>
+    </div>
+    
+    <!-- CUARTO SEMESTRE -->
+    <div class="hoja">
+      <div class="cabecera-semestre">
+        <h2>Cuarto semestre</h2>
+      </div>
+      <div class="aprendizaje">
+        <div class="editable-area" contenteditable="true">ya en el 405 tuvimos exposicioes y aprendimos a dar sofware y hadware  &nbsp;</div>
+      </div>
+    </div>
+    
+    <!-- QUINTO SEMESTRE -->
+    <div class="hoja">
+      <div class="cabecera-semestre">
+        <h2>Quinto semestre</h2>
+      </div>
+      <div class="aprendizaje">
+        <div class="editable-area" contenteditable="true">ya en quinto vimos varias cosas me acuerdo mas de matematicas  &nbsp;</div>
+      </div>
+    </div>
+    
+    <!-- SEXTO SEMESTRE -->
+    <div class="hoja">
+      <div class="cabecera-semestre">
+        <h2>Sexto semestre</h2>
+      </div>
+      <div class="aprendizaje">
+        <div class="editable-area" contenteditable="true">vivomos integrales,derivadas,curvas grafica,etc</div>
+      </div>
+    </div>
+  </div>
+</div>
+</a>
+<script>
+    // Opcional: para que los divs contenteditable mantengan un placeholder amigable (si están vacíos)
+    const areas = document.querySelectorAll('.editable-area');
+    areas.forEach(area => {
+        // Si está vacío al inicio, muestra un texto gris (solo visual, no se guarda)
+        function setPlaceholder() {
+            if (area.innerText.trim() === '') {
+                area.style.color = '#96b87a';
+                area.innerText = '✏️  Escribe aquí lo que aprendiste...';
+                area.setAttribute('data-empty', 'true');
+            } else {
+                area.style.color = '#2a4a1a';
+                area.removeAttribute('data-empty');
+            }
+        }
+        // Remover placeholder cuando se enfoque
+        area.addEventListener('focus', function() {
+            if (area.getAttribute('data-empty') === 'true') {
+                area.innerText = '';
+                area.style.color = '#2a4a1a';
+                area.removeAttribute('data-empty');
+            }
+        });
+        // Si se queda vacío al perder foco, restaurar placeholder
+        area.addEventListener('blur', function() {
+            if (area.innerText.trim() === '') {
+                setPlaceholder();
+            } else {
+                area.style.color = '#2a4a1a';
+            }
+        });
+        // Inicializar
+        setPlaceholder();
+    });
+</script>
+</body>
+</html>
